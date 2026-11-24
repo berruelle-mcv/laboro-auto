@@ -100,6 +100,11 @@ summary{cursor:pointer}
   #print-area{display:block!important}
   #print-area .lv-page{margin:0!important;box-shadow:none!important}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  /* Safari (Mac) : pages un peu plus courtes que l'A4 et saut de page AVANT chaque page
+     (sauf la première), pour éviter la page blanche intercalée entre chaque page */
+  html,body{height:auto!important}
+  #print-area .lv-page{min-height:0!important;height:296mm!important;overflow:hidden!important;break-after:auto!important;page-break-after:auto!important;break-inside:avoid;page-break-inside:avoid}
+  #print-area .lv-page + .lv-page{break-before:page!important;page-break-before:always!important}
 }
 .note{background:var(--warn-soft);border:1px solid #f1d5a8;border-radius:8px;padding:10px 14px;font-size:13.5px;color:#6b4200;margin-bottom:14px}
 </style>
