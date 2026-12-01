@@ -300,7 +300,7 @@ summary{cursor:pointer}
 <section class="panel" id="p-types">
   <div class="card types-ref">
     <h2>Lieux de PFMP types</h2>
-    <p class="hint">Pour chaque secteur, l'exemple « chez vous » proposé pour chacune des 14 compétences du référentiel. Ces textes pré-remplissent la fiche de l'élève, où vous pouvez les modifier un par un.</p>
+    <p class="hint">Pour chaque secteur, l'exemple « chez vous » proposé pour chacune des compétences du référentiel de la classe. Ces textes pré-remplissent la fiche de l'élève, où vous pouvez les modifier un par un.</p>
     <div id="typesref"></div>
   </div>
 </section>
@@ -336,7 +336,7 @@ summary{cursor:pointer}
 
 <script>
 /* ============ RÉFÉRENTIEL (intitulés officiels — Bac Pro MCV option B) ============ */
-const BLOCS=[
+const BLOCS_PVOC=[
  {id:"B1",titre:"Bloc 1 — Conseiller et vendre",comps:[
   ["C1.1","Assurer la veille commerciale"],
   ["C1.2","Réaliser la vente dans un cadre omnicanal"],
@@ -356,12 +356,11 @@ const BLOCS=[
   ["C4B.4","Suivre et évaluer l'action de prospection"],
   ["C4B.5","Valoriser les produits et/ou les services"]]}
 ];
-const ALLC=BLOCS.flatMap(b=>b.comps.map(c=>c[0]));
 const NIVEAUX=[["1","Novice","ne sait pas encore faire, même aidé"],["2","Débrouillé","fait avec de l'aide ou en partie"],["3","Averti","fait correctement"],["4","Expert","fait correctement et avec aisance, sans aide"],["NE","Non évaluable","n'a pas eu l'occasion de le faire"]];
 const SAVOIR=["Respecter les horaires de travail et faire preuve de ponctualité","Se présenter et avoir une tenue adaptée","Communiquer de façon professionnelle (clients, équipe)","Mettre en œuvre des consignes de travail","S'adapter aux méthodes de travail","S'organiser en fonction des contraintes","Prendre des initiatives adaptées","Faire face aux incidents les plus courants","Respecter les règles de réserve et de confidentialité","Rendre compte","Faire preuve de motivation et s'impliquer dans son travail","Faire preuve de dynamisme, de participation active","Faire preuve d'efficacité dans son travail","S'intégrer au sein de l'équipe","Tenir compte des remarques formulées pour progresser","Garder la maîtrise de soi"];
 
 /* ============ LIEUX TYPES : exemple adapté pour chaque compétence ============ */
-const TYPES={
+const TYPES_PVOC={
  detail:{label:"Commerce de détail spécialisé",art:"votre magasin",desc:"prêt-à-porter, sport, beauté, culture, bricolage…",ex:{
   "C1.1":"Observer les produits, les prix et les promotions du magasin et de ses concurrents proches","C1.2":"Accueillir les clients, les renseigner et participer à la vente aux côtés d'un vendeur","C1.3":"Participer à l'encaissement et présenter les services du magasin (retouche, livraison…)","C2.1":"Aider au suivi des commandes clients (réception, appel du client à l'arrivée)","C2.2":"Accueillir un client qui fait un retour ou un échange et l'orienter vers la bonne personne","C2.3":"Recueillir l'avis de quelques clients (questionnaire simple) et le transmettre","C3.1":"Aider à créer ou mettre à jour des fiches clients, selon les consignes du magasin","C3.2":"Présenter la carte de fidélité, participer aux ventes privées ou aux animations","C3.3":"Relever avec son tuteur des chiffres simples (cartes créées, participation à une opération)","C4B.1":"Repérer avec son tuteur des clients potentiels dans la zone (entreprises, associations)","C4B.2":"Observer et aider à la préparation d'une action commerciale (flyers, animation)","C4B.3":"Participer à une distribution de flyers ou à une animation pour attirer des clients","C4B.4":"Compter les contacts ou les retombées de l'action et en rendre compte à son tuteur","C4B.5":"Participer à la mise en valeur des produits (vitrine, mise en rayon, présentation)"}},
  gms:{label:"Grande et moyenne surface",art:"votre magasin",desc:"hypermarché, supermarché, drive…",ex:{
@@ -389,6 +388,66 @@ const TYPES={
  autre:{label:"Autre structure commerciale",art:"votre structure",desc:"à préciser",ex:{
   "C1.1":"Découvrir l'entreprise, ses produits et ses concurrents","C1.2":"Accueillir les clients, les renseigner, participer à la vente aux côtés de son tuteur","C1.3":"Observer puis participer à la finalisation d'une vente","C2.1":"Aider au suivi d'une commande et informer le client","C2.2":"Recevoir un retour ou une réclamation et le transmettre","C2.3":"Recueillir l'avis de clients","C3.1":"Enregistrer les demandes des clients, aider à la mise à jour du fichier","C3.2":"Participer à une action de fidélisation","C3.3":"Compter avec son tuteur les résultats d'une action de fidélisation","C4B.1":"Aider à rechercher des clients potentiels","C4B.2":"Observer la préparation d'une opération de prospection","C4B.3":"Participer à une action de prospection avec son tuteur","C4B.4":"Noter les contacts obtenus et en rendre compte","C4B.5":"Participer à la mise en valeur des produits ou des services"}}
 };
+
+/* ============ 2nde — FAMILLE DES MÉTIERS DE LA RELATION CLIENT (compétences communes) ============ */
+const BLOCS_2NDE=[
+ {id:"B1",titre:"Intégrer la relation client dans un cadre omnicanal",comps:[
+  ["C1.1","Prendre contact"],
+  ["C1.2","Identifier le besoin"],
+  ["C1.3","Identifier le client et ses caractéristiques"],
+  ["C1.4","Proposer une solution adaptée au parcours client"]]},
+ {id:"B2",titre:"Assurer le suivi de la relation client (satisfaction et fidélisation)",comps:[
+  ["C2.1","Gérer le suivi de la demande (commande, services associés, prestations)"],
+  ["C2.2","Satisfaire le client"],
+  ["C2.3","Fidéliser le client"]]},
+ {id:"B3",titre:"Collecter et exploiter l'information dans le cadre de la relation client",comps:[
+  ["C3.1","Assurer la veille informationnelle et commerciale"],
+  ["C3.2","Traiter et exploiter l'information"],
+  ["C3.3","Diffuser l'information"]]}
+];
+const TYPES_2NDE={
+ detail:{label:"Commerce de détail spécialisé",art:"votre magasin",desc:"prêt-à-porter, sport, beauté, culture, bricolage…",ex:{
+  "C1.1":"Saluer les clients à leur entrée, se rendre disponible et engager le contact","C1.2":"Écouter le client et repérer ce qu'il recherche, en le questionnant aux côtés d'un vendeur","C1.3":"Observer les différents clients du magasin (âge, habitudes, attentes) et les décrire à son tuteur","C1.4":"Présenter un produit adapté au client, aux côtés d'un vendeur, en magasin ou en lien avec le site","C2.1":"Suivre une commande ou une réservation client (arrivée du produit, appel du client)","C2.2":"Accompagner le client jusqu'à la caisse, participer à l'emballage et s'assurer qu'il est satisfait","C2.3":"Présenter la carte de fidélité et les avantages du magasin","C3.1":"Observer les produits, les prix et les promotions du magasin et de ses concurrents proches","C3.2":"Relever des informations (stocks, prix, demandes des clients) dans un tableau simple","C3.3":"Transmettre une information à un collègue ou à son tuteur (demande d'un client, rupture)"}},
+ gms:{label:"Grande et moyenne surface",art:"votre magasin",desc:"hypermarché, supermarché, drive…",ex:{
+  "C1.1":"Accueillir et saluer les clients en rayon ou à l'accueil","C1.2":"Renseigner un client sur un produit ou l'orienter vers le bon rayon","C1.3":"Observer la clientèle du magasin (moments d'affluence, profils, habitudes d'achat)","C1.4":"Orienter le client vers le produit ou le service adapté (drive, livraison, retrait)","C2.1":"Aider à la préparation ou au suivi des commandes drive ou des commandes spéciales","C2.2":"Participer au traitement d'une demande à l'accueil (échange, renseignement)","C2.3":"Présenter la carte de fidélité et les temps forts du magasin","C3.1":"Relever des prix et des promotions, découvrir les produits du rayon et ceux des concurrents","C3.2":"Vérifier les étiquettes et les prix, signaler les ruptures à l'aide d'une liste","C3.3":"Mettre en place l'information pour les clients (étiquettes, affiches promotionnelles, PLV)"}},
+ telecom:{label:"Téléphonie, multimédia, électroménager",art:"votre boutique",desc:"opérateur, revendeur, enseigne spécialisée",ex:{
+  "C1.1":"Accueillir les clients en boutique et gérer leur attente","C1.2":"Écouter le client pour comprendre son besoin (usage, budget), aux côtés d'un conseiller","C1.3":"Repérer les profils de clients (particuliers, professionnels, jeunes, seniors)","C1.4":"Présenter un appareil ou un forfait adapté, aux côtés d'un conseiller","C2.1":"Suivre une commande ou un dépôt au SAV et informer le client","C2.2":"Vérifier que le client a bien compris son achat (mise en service, accessoires)","C2.3":"Présenter les services et les avantages réservés aux clients","C3.1":"Comparer les offres et les prix de la boutique avec ceux des concurrents","C3.2":"Classer et mettre à jour des informations (fiches produits, documentation)","C3.3":"Transmettre une demande client à la bonne personne, mettre en place l'information en boutique"}},
+ auto:{label:"Concession automobile ou moto",art:"votre concession",desc:"véhicules neufs et d'occasion, atelier, accessoires",ex:{
+  "C1.1":"Accueillir les clients au showroom ou à l'accueil de l'atelier, répondre au téléphone","C1.2":"Noter la demande du client (achat, entretien, essai) et l'orienter vers le bon interlocuteur","C1.3":"Observer les différents clients (particuliers, professionnels, clients de l'atelier)","C1.4":"Présenter un véhicule ou un service (entretien, accessoires), aux côtés d'un vendeur","C2.1":"Aider au suivi d'un rendez-vous d'atelier ou d'une livraison de véhicule","C2.2":"Participer à la préparation d'une livraison et à l'accueil du client ce jour-là","C2.3":"Participer à l'envoi d'invitations ou de rappels (entretien, portes ouvertes)","C3.1":"Découvrir la gamme, les offres du moment et celles des concurrents","C3.2":"Mettre à jour des informations (fiche client, liste des véhicules, planning)","C3.3":"Transmettre un message ou une demande au service concerné"}},
+ agence:{label:"Agence (immobilier, banque, assurance, voyage, intérim…)",art:"votre agence",desc:"accueil et conseil en agence",ex:{
+  "C1.1":"Accueillir les clients à l'agence et au téléphone, les faire patienter","C1.2":"Noter la demande du client et l'orienter vers le bon conseiller","C1.3":"Observer les différents clients de l'agence et leurs attentes","C1.4":"Présenter l'offre de l'agence (brochures, annonces, services), aux côtés d'un conseiller","C2.1":"Aider au suivi des dossiers (pièces manquantes, rendez-vous, classement)","C2.2":"Recevoir une demande ou une réclamation simple et la transmettre au conseiller","C2.3":"Participer aux relances de clients préparées avec son tuteur","C3.1":"Consulter les offres et les prix des agences concurrentes du secteur","C3.2":"Mettre à jour un fichier ou un tableau (contacts, demandes, annonces), dans le respect de la confidentialité","C3.3":"Préparer et diffuser l'information (vitrine, affichage, documentation)"}},
+ accueil:{label:"Accueil en entreprise ou en établissement",art:"votre structure",desc:"standard, accueil d'un site, hôtel, établissement recevant du public",ex:{
+  "C1.1":"Accueillir les visiteurs et répondre au téléphone selon les consignes","C1.2":"Identifier l'objet de la visite ou de l'appel","C1.3":"Distinguer les différents publics accueillis (clients, fournisseurs, salariés, visiteurs)","C1.4":"Orienter le visiteur ou l'appelant vers le bon service ou la bonne personne","C2.1":"Suivre une demande (message, rendez-vous, réservation) jusqu'à sa réponse","C2.2":"Vérifier que le visiteur a obtenu ce qu'il attendait et le raccompagner","C2.3":"Participer à l'accueil personnalisé des habitués et des clients importants","C3.1":"Connaître l'organisation de la structure, ses services et les informations utiles aux visiteurs","C3.2":"Tenir à jour un registre ou un planning (visiteurs, salles, rendez-vous)","C3.3":"Transmettre les messages et l'information (mail, note, affichage) aux bonnes personnes"}},
+ public:{label:"Collectivité / service public ou culturel",art:"votre service",desc:"mairie, médiathèque, service culturel, office de tourisme…",ex:{
+  "C1.1":"Accueillir et renseigner le public à l'accueil, au téléphone ou à la billetterie","C1.2":"Identifier la demande de l'usager","C1.3":"Repérer les différents publics accueillis (habitants, familles, associations, touristes)","C1.4":"Orienter l'usager vers le bon service, présenter une activité ou un événement adapté","C2.1":"Suivre une inscription ou une réservation, informer l'usager (rappel, changement)","C2.2":"Recueillir l'avis du public après un événement (questionnaire simple)","C2.3":"Participer à la communication auprès des habitués (lettre d'information, rappels)","C3.1":"Découvrir les services, les équipements et la programmation proposés aux habitants","C3.2":"Mettre à jour des listes ou des tableaux (inscriptions, fréquentation), dans le respect de la confidentialité","C3.3":"Diffuser l'information (affiches, flyers, site de la ville, réseaux sociaux)"}},
+ autre:{label:"Autre structure",art:"votre structure",desc:"à préciser",ex:{
+  "C1.1":"Accueillir les clients ou les visiteurs selon les consignes","C1.2":"Identifier la demande du client","C1.3":"Observer les différents types de clients de l'entreprise","C1.4":"Proposer, aux côtés de son tuteur, un produit ou un service adapté","C2.1":"Suivre une demande ou une commande et informer le client","C2.2":"S'assurer que le client est satisfait, transmettre une remarque","C2.3":"Participer à une action de fidélisation","C3.1":"Découvrir l'entreprise, ses produits et ses concurrents","C3.2":"Relever et classer des informations utiles","C3.3":"Transmettre l'information à la bonne personne"}}
+};
+
+/* ============ PROFILS : référentiel et textes selon le niveau de la classe ============ */
+const PROFILS={
+ pvoc1:{blocs:BLOCS_PVOC,types:TYPES_PVOC,signature:true,
+  niveauTxt:"Classe de Première",enClasse:"En classe de Première",
+  eleveTxt:"élève de Première Bac Pro Métiers du Commerce et de la Vente, option B «&nbsp;Prospection clientèle et valorisation de l'offre commerciale&nbsp;»",
+  pickLettre:["C1.2","C4B.3","C3.2","C4B.5","C2.1"],
+  pied:c=>`${c.diplome}, option B — ${c.classe} — ${c.annee}`,
+  cfg:{}},
+ fmrc2:{blocs:BLOCS_2NDE,types:TYPES_2NDE,signature:false,
+  niveauTxt:"Classe de Seconde",enClasse:"En classe de Seconde",
+  eleveTxt:"élève de Seconde professionnelle «&nbsp;Famille des métiers de la relation client&nbsp;» (accueil, commerce et vente)",
+  pickLettre:["C1.1","C1.4","C2.1","C3.3","C3.1"],
+  pied:c=>`${c.diplome} — ${c.classe} — ${c.annee}`,
+  cfg:{classe:"2MRC1",diplome:"Seconde professionnelle — Famille des métiers de la relation client",option:"Vers les baccalauréats professionnels Métiers de l'accueil et Métiers du commerce et de la vente",
+   prof1:"Pascal Berruelle",role1:"professeur principal",mail1:"",prof2:"",role2:"",mail2:"",
+   p1label:"PFMP 1",p1d:"2027-01-18",p1f:"2027-02-05",p2label:"PFMP 2",p2d:"",p2f:""}}
+};
+let PROFIL=PROFILS.pvoc1, BLOCS=PROFIL.blocs, TYPES=PROFIL.types, ALLC=[];
+function appliquerProfil(classe){
+  const niv=((classe&&classe.niveau)||"")+" "+((classe&&classe.libelle)||"");
+  PROFIL=/2nde|seconde|^\s*2\s*[A-Z]/i.test(niv)?PROFILS.fmrc2:PROFILS.pvoc1;
+  BLOCS=PROFIL.blocs; TYPES=PROFIL.types; ALLC=BLOCS.flatMap(b=>b.comps.map(c=>c[0]));
+}
+appliquerProfil(null);
 
 const DEFAULT_CFG={
  lycee:"Lycée Paul Belmondo",adresse:"23 avenue de la Division Leclerc",cpville:"91290 Arpajon",tel:"01 60 83 80 60",
@@ -455,7 +514,8 @@ async function chargerClasse(silencieux){
   if(!d.ok){setSync("local",d.erreur);return}
   const local=S.eleves.filter(x=>x.id===S.sel&&!d.eleves.some(y=>y.id===x.id)&&!x.nom);
   S.eleves=d.eleves.concat(local);
-  S.cfg={...DEFAULT_CFG,...(d.config||{})};
+  appliquerProfil(CLASSES.find(x=>x.id===CLASSE));
+  S.cfg={...DEFAULT_CFG,...PROFIL.cfg,...(d.config||{})};
   const editing=document.activeElement&&(document.activeElement.closest("#editor")||document.activeElement.closest("#p-params")||document.activeElement.id==="profs-txt");
   renderList(); if(!editing)renderEditor(); setSubtitle(); renderTypes();
   if($("#p-docs").classList.contains("on"))renderDocs();
@@ -585,13 +645,13 @@ function readEditor(ignoreEx){
 
 /* ============ DOCUMENTS ============ */
 function head(e,titre){return `<div class="lv-head"><div><b>${esc(S.cfg.lycee)}</b> — ${esc(S.cfg.cpville)}<br>${esc(S.cfg.classe)} · ${esc(periodeTxt(e))}</div><div style="text-align:right"><b>${esc(titre)}</b><br>${esc(full(e))} — ${esc(e.enseigne||"")}</div></div>`}
-function foot(e,p){return `<div class="lv-foot"><span>${esc(S.cfg.diplome)}, option B — ${esc(S.cfg.classe)} — ${esc(S.cfg.annee)}</span><span>${esc(p)}</span></div>`}
+function foot(e,p){return `<div class="lv-foot"><span>${esc(PROFIL.pied(S.cfg))}</span><span>${esc(p)}</span></div>`}
 function lycAddr(){const c=S.cfg;return `<b>${esc(c.lycee)}</b><br>${esc(c.adresse)}<br>${esc(c.cpville)}${c.tel?"<br>Tél. "+esc(c.tel):""}`}
 function missionsOf(e){return (e.missions||"").split(/\n/).map(s=>s.trim()).filter(Boolean)}
 
 function docLettre(e){
   const {d,f}=dates(e);const c=S.cfg;const civ=e.civTuteur||"Madame, Monsieur";const cs=compsOf(e);const pn=e.prenom||"l'élève";
-  const pick=["C1.2","C4B.3","C3.2","C4B.5","C2.1"].filter(k=>cs.includes(k)).slice(0,3).map(k=>exOf(e,k));
+  const pick=PROFIL.pickLettre.filter(k=>cs.includes(k)).slice(0,3).map(k=>exOf(e,k));
   const items=[...pick,...missionsOf(e)].map(s=>s.charAt(0).toLowerCase()+s.slice(1).replace(/\.$/,""));
   const pr=pratiquePro();
   const att=e.tuteur?`${e.civTuteur?e.civTuteur+" ":""}${e.tuteur}${e.fonction?", "+(/^[A-ZÀ-Ý][a-zà-ÿ]/.test(e.fonction)?e.fonction.charAt(0).toLowerCase()+e.fonction.slice(1):e.fonction):""}`:"";
@@ -604,17 +664,17 @@ function docLettre(e){
    ${att?`<div class="lt-att">À l'attention de ${esc(att)}</div>`:""}
    <div class="lt-obj"><b>Objet :</b> Accueil ${/^[aeiouyàâäéèêëîïôöùûüh]/i.test(e.prenom||"")?"d'":"de "}${esc(full(e))} en période de formation en milieu professionnel (${esc(periodeTxt(e))})</div>
    <p class="lt-p">${esc(civ)},</p>
-   <p class="lt-p">Vous avez accepté d'accueillir ${esc(full(e))}, élève de Première Bac Pro Métiers du Commerce et de la Vente, option B «&nbsp;Prospection clientèle et valorisation de l'offre commerciale&nbsp;», du <b>${fdate(d)}</b> au <b>${fdate(f)}</b>.</p>
+   <p class="lt-p">Vous avez accepté d'accueillir ${esc(full(e))}, ${PROFIL.eleveTxt}, du <b>${fdate(d)}</b> au <b>${fdate(f)}</b>.</p>
    <p class="lt-p">Nous vous en remercions sincèrement.</p>
    <p class="lt-p">Cette période permet à ${esc(pn)} de découvrir le métier en situation réelle. Selon les situations et l'organisation de votre équipe, ${esc(pn)} pourra observer un collaborateur, travailler à ses côtés ou réaliser en autonomie des tâches à sa portée, par exemple :</p>
    <ul class="lt-ul">${items.map((s,i)=>`<li>${esc(s)}${i===items.length-1?".":" ;"}</li>`).join("")}</ul>
    <p class="lt-p">${esc(pn)} vous remettra dès les premiers jours le <b>livret de suivi</b> ci-joint. En fin de période, nous vous remercions d'y indiquer, pour chaque compétence, le niveau observé (de 1 «&nbsp;novice&nbsp;» à 4 «&nbsp;expert&nbsp;»), et d'apprécier son attitude professionnelle.</p>
-   <p class="lt-p">En classe de Première, ce positionnement est formatif : il ne compte pas pour l'examen et nous aide à accompagner l'élève dans sa progression.</p>
+   <p class="lt-p">${PROFIL.enClasse}, ce positionnement est formatif : il ne compte pas pour l'examen et nous aide à accompagner l'élève dans sa progression.</p>
    <p class="lt-p">Un professeur de la classe prendra contact avec vous dans les premiers jours, puis fera le point avec vous en fin de période. Le livret complété lui sera remis lors de cette visite.</p>
    <p class="lt-p">Le dernier jour, merci de remettre l'attestation de stage signée à ${esc(pn)}, qui la rapportera au lycée.</p>
    <div class="lt-box"><b>Absences et changements d'horaires</b><br>Pour des raisons d'assurance et de responsabilité, toute absence ou modification d'horaires doit être signalée sans délai au lycée, au <b class="nw">${esc(c.tel)}</b>, auprès de ${esc(c.ddfptAssist)}, assistante du DDFPT, ou de ${esc(c.ddfpt)}, DDFPT. L'élève devra justifier son absence.</div>
       <p class="lt-p">En vous remerciant pour votre accueil, nous vous prions d'agréer, ${esc(civ)}, l'expression de nos salutations distinguées.</p>
-   <div class="lt-sig">Pour l'équipe pédagogique de la ${esc(c.classe)},<br><span class="lt-signame">${SIGNATURE_PP?`<img class="lt-sigimg" src="${SIGNATURE_PP}" alt="">`:""}<b>${esc(c.prof1)}</b></span>${c.role1?"<br>"+esc(c.role1.charAt(0).toUpperCase()+c.role1.slice(1)):""}</div>
+   <div class="lt-sig">Pour l'équipe pédagogique de la ${esc(c.classe)},<br><span class="lt-signame">${SIGNATURE_PP&&PROFIL.signature?`<img class="lt-sigimg" src="${SIGNATURE_PP}" alt="">`:""}<b>${esc(c.prof1)}</b></span>${c.role1?"<br>"+esc(c.role1.charAt(0).toUpperCase()+c.role1.slice(1)):""}</div>
   </div>`;
 }
 
@@ -624,7 +684,7 @@ function docLivret(e){
    <div class="lv-etab" style="display:flex;gap:5mm;align-items:flex-start"><img src="${LOGO}" alt="" style="width:22mm"><div>${lycAddr()}</div></div>
    <div class="lv-title"><div class="lv-kicker">${esc(periodeTxt(e))} — année ${esc(c.annee)}</div>
     <h1>Livret de suivi de PFMP</h1>
-    <div class="lv-dip">${esc(c.diplome)}<br>${esc(c.option)}<br><b>Classe de Première — ${esc(c.classe)}</b></div></div>
+    <div class="lv-dip">${esc(c.diplome)}<br>${esc(c.option)}<br><b>${PROFIL.niveauTxt} — ${esc(c.classe)}</b></div></div>
    <div class="lv-box">
     <div><span>Élève</span><b>${esc(full(e))}</b></div>
     <div><span>Entreprise</span><b>${esc(e.enseigne||"")}</b></div>
@@ -652,12 +712,12 @@ function docLivret(e){
      <li><b>Lors de la visite :</b> le professeur fait le point avec le tuteur à partir de ces pages, complète le bilan, signe et récupère le livret. L'appréciation globale est ensuite reportée sur Pronote (onglet « Suivi de stage »).</li>
      <li><b>Le dernier jour :</b> l'entreprise remet à l'élève l'attestation de stage signée, et l'élève la rapporte au lycée.</li>
     </ol>
-    <p class="lv-p lv-small">En classe de Première, ce positionnement est formatif : il ne compte pas pour l'examen. Il sert à repérer les progrès de l'élève et ce qu'il reste à travailler.</p></div>
+    <p class="lv-p lv-small">${PROFIL.enClasse}, ce positionnement est formatif : il ne compte pas pour l'examen. Il sert à repérer les progrès de l'élève et ce qu'il reste à travailler.</p></div>
    <div class="lv-sec"><h2>3. Absences et changements d'horaires</h2>
     <div class="lv-alert">Toute absence ou modification d'horaires est signalée <b>immédiatement par téléphone au lycée : ${esc(c.tel)}</b>, auprès de ${esc(c.ddfptAssist)} (assistante du DDFPT) ou de ${esc(c.ddfpt)} (DDFPT). L'élève justifie son absence.</div></div>
    <div class="lv-sec"><h2>4. Compétences travaillées pendant la PFMP</h2>
     <p class="lv-p lv-small">Les compétences de la grille (page 3) sont celles du référentiel du diplôme. Chacune est illustrée par un exemple adapté à ${esc(t.art)} : ce sont des pistes, le tuteur confie les activités possibles dans l'entreprise.</p>
-    <p class="lv-p lv-small">En classe de Première, l'élève découvre le métier : il observe, assiste et participe, toujours sous la responsabilité de son tuteur. Une compétence qui n'a pas pu être abordée est simplement cochée « NE ».</p>
+    <p class="lv-p lv-small">${PROFIL.enClasse}, l'élève découvre le métier : il observe, assiste et participe, toujours sous la responsabilité de son tuteur. Une compétence qui n'a pas pu être abordée est simplement cochée « NE ».</p>
     ${miss.length?`<div class="lv-ex"><b>Missions convenues avec le tuteur :</b><br>${miss.map(esc).join("<br>")}</div>`:""}
    </div>
    ${foot(e,"Page 2")}</div>`;
