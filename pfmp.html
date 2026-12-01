@@ -558,6 +558,8 @@ $("#elist").addEventListener("click",ev=>{
 $("#btn-new").onclick=()=>{const e={id:uid(),nom:"",prenom:"",type:"",periode:"1",convention:"attente",comps:null};S.eleves.push(e);S.sel=e.id;renderList();renderEditor(true)};
 $("#btn-import-toggle").onclick=()=>{const b=$("#importbox");b.style.display=b.style.display==="none"?"block":"none"};
 $("#btn-import").onclick=async()=>{
+  const bt=$("#btn-import"); if(bt.disabled)return; bt.disabled=true; $("#importmsg").textContent="Import en cours…";
+  try{
   const lines=$("#importtxt").value.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);let n=0,dup=0;
   const key=(a,b)=>((a||"")+"|"+(b||"")).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z|]/g,"").toLowerCase();
   const seen=new Set(S.eleves.map(e=>key(e.nom,e.prenom)));
@@ -573,6 +575,7 @@ $("#btn-import").onclick=async()=>{
     if(await saveEleve(e))n++;
   }
   $("#importmsg").textContent=n+" élève(s) importé(s)"+(dup?`, ${dup} déjà présent(s) ignoré(s)`:"")+".";$("#importtxt").value="";renderList();
+  }finally{bt.disabled=false}
 };
 
 /* ============ ÉDITEUR ============ */
