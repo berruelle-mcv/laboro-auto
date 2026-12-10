@@ -1,0 +1,85 @@
+// ================================================
+//   LABORO Auto — Structure du diplôme (Bac Pro MCV, option PVOC)
+//   Lot 1 du « modèle de diplôme » (10/12/2026) : PHOTOGRAPHIE EXACTE de ce que
+//   le moteur fait aujourd'hui, sans rien inventer. Ce fichier n'est encore lu
+//   par AUCUNE fonction de la plateforme : seul js/diplome-verif.js le compare
+//   aux données (console du navigateur, préfixe [DIPLOME]).
+//
+//   Ici : la STRUCTURE (niveaux, options, profils, blocs, compétences, paliers,
+//   épreuves). L'HABILLAGE (postes, messages du tuteur, postures, noms) reste
+//   dans data/univers.js.
+//
+//   ⚠️ Les codes de compétences sont ceux déjà enregistrés dans les
+//   progressions des élèves : ne jamais les changer.
+//   Particularités de cet univers : un seul profil (1ère PVOC) ; bloc 2 codé
+//   C2.1 à C2.4 (comme le référentiel) ; bloc 4 = B4.1 à B4.5 directement dans
+//   la grille, groupe « G4 » (pas de regroupement).
+// ================================================
+const DIPLOME = {
+  id: "bacpro-mcv",
+  nom: "Bac Pro Métiers du Commerce et de la Vente",
+  version: "2026-12-10",
+
+  niveaux: [
+    { id: "1ere", label: "Première", ordre: 2 }
+  ],
+
+  // Mêmes identifiants que LABORO_CONFIG.options (data/univers.js)
+  options: [
+    { id: "PVOC", bloc: "G4" }
+  ],
+
+  // Profils = valeur de la classe de l'élève (CU.classe), attribuée par le serveur
+  // (codes_classes) — mêmes identifiants que LABORO_CONFIG.niveaux.
+  //   missions   : listes de data/missions.js mises bout à bout (dashboard.js)
+  //   filtres    : menu « compétence » de Mes missions (app.js, updateFiltreComp)
+  profils: [
+    { id: "1ere-PVOC", niveau: "1ere", option: "PVOC", missions: ["MISSIONS_PVOC_1", "MISSIONS_PVOC_2", "MISSIONS_PVOC_3"],
+      filtres: ["C1", "C2", "C3", "B4"], portfolio: true, reflexivite: true, prepa_e2: null }
+  ],
+
+  blocs: [
+    { id: "G1", label: "Conseiller et vendre", filtre: "C1" },
+    { id: "G2", label: "Suivre les ventes", filtre: "C2" },
+    { id: "G3", label: "Fidéliser la clientèle et développer la relation client", filtre: "C3" },
+    { id: "G4", label: "Prospecter et valoriser l'offre commerciale", filtre: "B4", option: "PVOC" }
+  ],
+
+  // Compétences de la grille (data/competences.js, COMP) et code du référentiel
+  competences: [
+    { code: "C1.1", bloc: "G1", code_officiel: "C1.1" },
+    { code: "C1.2", bloc: "G1", code_officiel: "C1.2" },
+    { code: "C1.3", bloc: "G1", code_officiel: "C1.3" },
+    { code: "C2.1", bloc: "G2", code_officiel: "C2.1" },
+    { code: "C2.2", bloc: "G2", code_officiel: "C2.2" },
+    { code: "C2.3", bloc: "G2", code_officiel: "C2.3" },
+    { code: "C2.4", bloc: "G2", code_officiel: "C2.4" },
+    { code: "C3.1", bloc: "G3", code_officiel: "C3.1" },
+    { code: "C3.2", bloc: "G3", code_officiel: "C3.2" },
+    { code: "C3.3", bloc: "G3", code_officiel: "C3.3" },
+    { code: "B4.1", bloc: "G4", code_officiel: "C4B.1" },
+    { code: "B4.2", bloc: "G4", code_officiel: "C4B.2" },
+    { code: "B4.3", bloc: "G4", code_officiel: "C4B.3" },
+    { code: "B4.4", bloc: "G4", code_officiel: "C4B.4" },
+    { code: "B4.5", bloc: "G4", code_officiel: "C4B.5" }
+  ],
+
+  // Aucun regroupement dans cet univers (le moteur regroupe pourtant B4.x en
+  // « G4B » dans la grille, sans effet visible ici : G4B n'est pas affichée).
+  sous_competences: {},
+
+  transversales: [],
+
+  paliers: [1, 2, 3],
+  palier_reserve: {},
+
+  options_missions: ["PVOC"],
+
+  epreuves: [
+    { id: "E31", label: "Vente-conseil (bloc 1 · Conseiller et vendre)", coef: 3, mode: "CCF", blocs: ["G1"] },
+    { id: "E32", label: "Suivi des ventes (bloc 2 · Suivre les ventes)", coef: 2, mode: "CCF", blocs: ["G2"] },
+    { id: "E33", label: "Fidélisation de la clientèle et développement de la relation client (bloc 3)", coef: 3, mode: "CCF", blocs: ["G3"] },
+    { id: "E2",  label: "Bloc 4 · épreuve écrite ponctuelle (hors CCF)", coef: 4, mode: "ponctuel",
+      blocs_par_option: { PVOC: ["G4B"] }, blocs: ["G4B", "G4"] }
+  ]
+};
