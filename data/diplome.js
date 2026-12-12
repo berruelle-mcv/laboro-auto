@@ -21,7 +21,8 @@ const DIPLOME = {
   version: "2026-12-10",
 
   niveaux: [
-    { id: "1ere", label: "Première", ordre: 2 }
+    { id: "1ere", label: "Première", ordre: 2 },
+    { id: "term", label: "Terminale", ordre: 3 }
   ],
 
   // Mêmes identifiants que LABORO_CONFIG.options (data/univers.js)
@@ -35,7 +36,12 @@ const DIPLOME = {
   //   filtres    : menu « compétence » de Mes missions (app.js, updateFiltreComp)
   profils: [
     { id: "1ere-PVOC", niveau: "1ere", option: "PVOC", missions: ["MISSIONS_PVOC_1", "MISSIONS_PVOC_2", "MISSIONS_PVOC_3"],
-      filtres: ["C1", "C2", "C3", "B4"], portfolio: true, reflexivite: true, prepa_e2: null }
+      filtres: ["C1", "C2", "C3", "B4"], portfolio: true, reflexivite: true, prepa_e2: null },
+    // 12/12/2026 (lot B, décision de Pascal) : Terminale PVOC ouverte avant ses missions.
+    //   missions_a_venir : liste vide acceptée par le vérificateur ; l'élève voit « Missions à venir ».
+    //   prepa_e2 : menu « Préparation E2 PVOC » → « Bientôt disponible » tant que data/e2-pvoc.js n'existe pas.
+    { id: "Term-PVOC", niveau: "term", option: "PVOC", missions: ["MISSIONS_PVOC_T"], missions_a_venir: true,
+      filtres: ["C1", "C2", "C3", "B4"], portfolio: true, reflexivite: true, prepa_e2: "PVOC" }
   ],
 
   blocs: [

@@ -61,6 +61,12 @@ var LABORO_CONFIG = {
       "label": "1ère PVOC",
       "couleur": "#7A4614",
       "ordre": 1
+    },
+    {
+      "id": "Term-PVOC",
+      "label": "Term. PVOC",
+      "couleur": "#5A3410",
+      "ordre": 2
     }
   ],
   "options": [
