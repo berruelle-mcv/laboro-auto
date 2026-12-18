@@ -80,43 +80,6 @@ var LABORO_CONFIG = {
     "secondaire": "#B5651D",
     "accent_1ere": "#7A4614"
   },
-  "score": {
-    "poids_missions": 60,
-    "poids_competences": 20,
-    "poids_reflexivite": 20,
-    "paliers": [
-      {
-        "min": 0,
-        "max": 24,
-        "label": "Nouveau collaborateur",
-        "emoji": "🌱"
-      },
-      {
-        "min": 25,
-        "max": 49,
-        "label": "Chargé de prospection",
-        "emoji": "📋"
-      },
-      {
-        "min": 50,
-        "max": 74,
-        "label": "Commercial terrain",
-        "emoji": "💼"
-      },
-      {
-        "min": 75,
-        "max": 89,
-        "label": "Négociateur confirmé",
-        "emoji": "🏆"
-      },
-      {
-        "min": 90,
-        "max": 100,
-        "label": "Expert LABORO Auto",
-        "emoji": "⭐"
-      }
-    ]
-  },
   "fichiers_data": {
     "missions": "data/missions.js",
     "competences": "data/competences.js",
@@ -697,4 +660,28 @@ LABORO_CONFIG.messages_tuteur = {
       { debut: 9, fin: 11, texte: "Fin d'année approche. Tu pars avec des méthodes solides. Continue à les appliquer." }
     ] }
   }
+};
+
+// ═══ Postures (lot 3c du « modèle de diplôme », 18/12/2026) ═══
+// Libellé affiché selon le SCORE LABORO de l'élève (/100) : tableau de bord de l'élève
+// (sous son nom) et Vue classe de l'enseignant (colonne Posture, export). UNE SEULE SOURCE.
+// Rangées par profil, option ou niveau (règle de js/habillage.js : profil exact → option →
+// niveau → defaut). Chaque liste : 5 paliers { min, max, label, emoji } couvrant 0 à 100.
+// Remplace l'ancienne rubrique « score » de ce fichier, qui n'était lue par aucune ligne du moteur.
+// 18/12/2026 (décision de Pascal) : palier 90-100 « Expert Vasseur » (avant : « Expert LABORO »).
+LABORO_CONFIG.postures = {
+  "defaut": [
+    { min: 0, max: 24, label: "Nouveau collaborateur", emoji: "🌱" },
+    { min: 25, max: 49, label: "Équipier commercial", emoji: "📋" },
+    { min: 50, max: 74, label: "Conseiller de vente", emoji: "💼" },
+    { min: 75, max: 89, label: "Commercial confirmé", emoji: "🏆" },
+    { min: 90, max: 100, label: "Expert Vasseur", emoji: "⭐" }
+  ],
+  "PVOC": [
+    { min: 0, max: 24, label: "Nouveau collaborateur", emoji: "🌱" },
+    { min: 25, max: 49, label: "Chargé de prospection", emoji: "📋" },
+    { min: 50, max: 74, label: "Commercial terrain", emoji: "💼" },
+    { min: 75, max: 89, label: "Négociateur confirmé", emoji: "🏆" },
+    { min: 90, max: 100, label: "Expert Vasseur", emoji: "⭐" }
+  ]
 };
