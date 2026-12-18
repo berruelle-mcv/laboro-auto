@@ -657,3 +657,44 @@ var LABORO_CONFIG = {
     ]
   ]
 };
+
+// ═══ Messages du tuteur (lot 3b du « modèle de diplôme », 18/12/2026) ═══
+// Textes du bloc « Message de ton responsable » du tableau de bord élève, recopiés à
+// l'identique depuis js/app.js. Rangés par SITUATION, puis par PROFIL, OPTION ou NIVEAU (règle de
+// js/habillage.js : profil exact → option → niveau → defaut), À L'INTÉRIEUR de chaque
+// situation. Situations, dans l'ordre
+// où le moteur les teste (la première qui s'applique ET qui a un texte l'emporte) :
+//   premiere_connexion  : aucune mission faite ni en attente
+//   missions_en_attente : au moins 2 missions en attente de correction
+//   moyenne_faible      : au moins 3 missions validées, moyenne < 10
+//   moyenne_forte       : au moins 3 missions validées, moyenne ≥ 15
+//   sprint_final        : Terminale, de mars à décembre
+//   periodes            : sinon, message selon le mois de l'ANNÉE SCOLAIRE (0 = septembre)
+// « de » : qui parle — "responsable" ou "tutrice" (LABORO_CONFIG.personnages).
+// Variables remplacées par le moteur : {nom_court} {resp_nom} {resp_poste}
+// {tutrice_nom} {tutrice_poste} {att} (missions en attente) {moy} (moyenne) {done} (validées).
+LABORO_CONFIG.messages_tuteur = {
+  premiere_connexion: {
+    "PVOC": { de: "tutrice", texte: "Bienvenue chez {nom_court} ! Je suis {tutrice_nom}, {tutrice_poste}. Ta première mission de terrain t'attend. Prends le temps de lire la ressource — sur le terrain, on n'a pas de filet !" }
+  },
+  missions_en_attente: {
+    "PVOC": { de: "tutrice", texte: "{att} missions en attente de validation — tu travailles bien ! Un bon commercial ne lâche jamais entre deux rendez-vous. Prépare la prochaine mission pendant que j'examine ton travail." }
+  },
+  moyenne_faible: {
+    "PVOC": { de: "tutrice", texte: "Moyenne à {moy}/20 — on peut mieux faire. Dans le commercial, les résultats comptent. Reprends les ressources, elles sont là pour toi. Un retournement de situation, ça arrive." }
+  },
+  moyenne_forte: {
+    "PVOC": { de: "tutrice", texte: "{moy}/20 de moyenne — impressionnant ! Un commercial avec ces résultats chez nous, on le garde. Tu prouves que travail et méthode paient. Continue sur cette lancée." }
+  },
+  sprint_final: {
+    "PVOC": { de: "tutrice", texte: "La dernière ligne droite est devant toi. Tes missions de prospection, de scoring fournisseur, de suivi de devis — ce sont les situations que tu vas retrouver dans tes épreuves. Reste concentré(e) et confiant(e)." }
+  },
+  periodes: {
+    "PVOC": { de: "tutrice", textes: [
+      { debut: 0, fin: 2, texte: "La prospection c'est un métier qui s'apprend. Chaque mission LABORO te donne des outils concrets. Continue." },
+      { debut: 3, fin: 5, texte: "Bientôt le stage — mets en pratique les techniques de prospection qu'on a travaillées ensemble." },
+      { debut: 6, fin: 8, texte: "Bon retour de stage ! Reprends la prospection — la constance fait les grands commerciaux." },
+      { debut: 9, fin: 11, texte: "Fin d'année approche. Tu pars avec des méthodes solides. Continue à les appliquer." }
+    ] }
+  }
+};
