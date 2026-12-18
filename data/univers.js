@@ -743,3 +743,5 @@ LABORO_CONFIG.accueil = {
     ]
   }
 };
+// Couleurs des badges de compétence par BLOC (lot 6e) : id des blocs de data/diplome.js
+LABORO_CONFIG.couleurs_blocs = { G1: 'var(--th-second)', G2: '#E87722', G3: '#0096C7', G4: '#7B2FBE' };

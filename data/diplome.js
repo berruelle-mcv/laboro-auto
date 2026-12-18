@@ -71,8 +71,7 @@ const DIPLOME = {
     { code: "B4.5", bloc: "G4", code_officiel: "C4B.5" }
   ],
 
-  // Aucun regroupement dans cet univers (le moteur regroupe pourtant B4.x en
-  // « G4B » dans la grille, sans effet visible ici : G4B n'est pas affichée).
+  // Aucun regroupement dans cet univers.
   sous_competences: {},
 
   transversales: [],
@@ -93,6 +92,6 @@ const DIPLOME = {
     { id: "E32", label: "Suivi des ventes (bloc 2 · Suivre les ventes)", coef: 2, mode: "CCF", blocs: ["G2"], titre_court: "Suivre les ventes", contenu: "Suivi commande · Services associés · Réclamations · Satisfaction client" },
     { id: "E33", label: "Fidélisation de la clientèle et développement de la relation client (bloc 3)", coef: 3, mode: "CCF", blocs: ["G3"], titre_court: "Développer la relation client", contenu: "Information client · Actions de fidélisation · Évaluation" },
     { id: "E2",  label: "Bloc 4 · épreuve écrite ponctuelle (hors CCF)", coef: 4, mode: "ponctuel", texte_coef: "Bloc 4 · coef. {coef} · épreuve écrite ponctuelle (hors CCF)",
-      blocs_par_option: { PVOC: ["G4B"] }, blocs: ["G4B", "G4"] }
+      blocs_par_option: { PVOC: ["G4"] }, blocs: ["G4"] }   // lot 6e : plus de bloc « G4B » (inexistant dans cet univers)
   ]
 };
