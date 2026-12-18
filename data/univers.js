@@ -191,6 +191,7 @@ var LABORO_CONFIG = {
   "postes": {
     "PVOC": {
       "titre": "Commercial terrain — Prospection & Vente B2B",
+      "couleur_vous": "#0891B2",
       "dept": "Ventes VN & prospection",
       "manager": {
         "nom": "Karim Yildiz",
