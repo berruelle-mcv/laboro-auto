@@ -44,11 +44,12 @@ const DIPLOME = {
       filtres: ["C1", "C2", "C3", "B4"], portfolio: true, reflexivite: true, prepa_e2: "PVOC" }
   ],
 
+  // libelle_menu (lot 4d, 18/12/2026) : intitulé dans le menu « compétence » de Mes missions
   blocs: [
-    { id: "G1", label: "Conseiller et vendre", filtre: "C1" },
-    { id: "G2", label: "Suivre les ventes", filtre: "C2" },
-    { id: "G3", label: "Fidéliser la clientèle et développer la relation client", filtre: "C3" },
-    { id: "G4", label: "Prospecter et valoriser l'offre commerciale", filtre: "B4", option: "PVOC" }
+    { id: "G1", label: "Conseiller et vendre", filtre: "C1", libelle_menu: "Bloc 1 — Conseiller et vendre" },
+    { id: "G2", label: "Suivre les ventes", filtre: "C2", libelle_menu: "Bloc 2 — Suivre les ventes" },
+    { id: "G3", label: "Fidéliser la clientèle et développer la relation client", filtre: "C3", libelle_menu: "Bloc 3 — Fidéliser la clientèle et développer la relation client" },
+    { id: "G4", label: "Prospecter et valoriser l'offre commerciale", filtre: "B4", libelle_menu: "Bloc 4B — Prospecter et valoriser l'offre commerciale", option: "PVOC" }
   ],
 
   // Compétences de la grille (data/competences.js, COMP) et code du référentiel
